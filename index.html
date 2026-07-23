@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEAP</title>
+
+    <link rel="shortcut icon" href="./assets/images/Logo.png" type="image/png">
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
+    <!-- icons -->
+    <link rel="stylesheet" href="./assets/css/around-icons.min.css">
+    <!-- swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/home.css">
+    <!-- scripts -->
+    <script src="./assets/js/home.js"></script>
+    <style>
+        :root {
+            --purple: #6f42c1;
+            --purple-light: #f3e8ff;
+            --transition-base: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Avatar styles */
+        .avatar-nav {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 0.5rem;
+            transition: var(--transition-base);
+        }
+
+        .avatar-nav:hover {
+            transform: scale(1.05);
+        }
+
+        /* Dropdown animation */
+        .dropdown-menu {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            display: block !important;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .dropdown.show .dropdown-menu {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Learning cards */
+        .learning-card {
+            transition: var(--transition-base);
+            border: none;
+            height: 100%;
+            border-radius: 1rem !important;
+            overflow: hidden;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .learning-card .card-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .learning-card .btn {
+            border-radius: 50px !important;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            transition: var(--transition-base);
+        }
+
+        .learning-card .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Hero section */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-btn {
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition-base);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 767.98px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .learning-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        a:focus,
+        button:focus {
+            outline: 2px solid var(--purple);
+            outline-offset: 2px;
+        }
+
+        .bg-purple {
+            background-color: #f3e8ff;
+        }
+
+        .text-purple {
+            color: #6f42c1;
+        }
+
+        .btn-purple {
+            background-color: #6f42c1;
+            color: white;
+        }
+
+        .btn-purple:hover {
+            background-color: #5a32a3;
+            color: white;
+        }
+
+        .hover-shadow {
+            transition: all 0.3s ease;
+        }
+
+        .hover-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .rounded-lg {
+            border-radius: 1rem;
+        }
+
+        /* Custom styles for the flashcard effect */
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+
+        .flashcard-container {
+            height: 24rem;
+        }
+
+        .flashcard {
+            transform-style: preserve-3d;
+            transition: transform 0.7s;
+        }
+
+        .flashcard-container:hover .flashcard {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front,
+        .flashcard-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        .rounded-4 {
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="./assets/images/Logo.png" alt="Logo" style="width: 50px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./games.html">Learning and play</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./about.html">About</a>
+                    </li>
+                </ul>
+
+                <div id="authArea" class="d-flex align-items-center"></div>
+            </div>
+        </div>
+    </nav>
+    <section class="hero-section bg-primary">
+        <div class="container">
+            <div class="row align-items-center flex-column-reverse flex-md-row text-center text-md-start">
+                <!-- Left Side Text -->
+                <div class="col-md-6 mt-4 mt-md-0">
+                    <h1 class="hero-title">Tiny Tongues, Big Words!</h1>
+                    <p class="hero-subtitle">Learn English with fun challenges every day.</p>
+                    <a href="./quiz.html" class="btn hero-btn">Start Today’s Challenge!</a>
+                </div>
+
+                <!-- Right Side Swiper -->
+                <div class="col-md-6 d-flex justify-content-lg-end">
+                    <div class="swiper mySwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="./assets/images/home/hero1.jpeg" alt="Slide 1" /></div>
+                            <div class="swiper-slide"><img src="./assets/images/home/hero2.jpeg" alt="Slide 2" /></div>
+                            <div class="swiper-slide"><img src="./assets/images/home/hero3.jpeg" alt="Slide 3" /></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Points Counter (for signed in users) -->
+    <section id="pointsSection" class="text-center d-none bg-primary">
+        <div class="container">
+            <div class="counter-card mx-auto p-4 p-md-5 rounded-4 shadow-lg">
+                <div class="row">
+                    <div class="col-sm-6 d-flex justify-content-center align-items-center">
+                        <h2 class="counter-label">Total Points</h2>
+                    </div>
+                    <div class="col-sm-6 text-center">
+                        <div class="d-flex justify-content-center align-items-center mb-3">
+                            <span class="counter-icon me-2"><i class="ai-star-filled"></i></span>
+                            <h2 class="points-number mb-0" id="points">150</h2>
+                        </div>
+                        <p class="counter-msg">Keep it up! You're leveling up like a champ!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Please Sign In (for guests) -->
+    <section id="signInPrompt" class="text-center d-none mb-5 bg-primary" style="margin-bottom: 3rem;">
+        <div class="container">
+            <div class="signin-card mx-auto p-4 p-md-5 rounded-4 shadow-lg">
+                <h3 class="mb-3">Want to collect points and unlock daily challenges?</h3>
+                <p class="mb-4">Sign in or create a free account to start your learning journey!</p>
+                <a href="./login.html" class="btn btn-primary fw-bold px-4 py-2">Sign In</a>
+                <a href="./login.html" class="btn btn-outline-primary fw-bold px-4 py-2 ms-3">Create Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Adventures Section -->
+    <section class="py-5 mt-5 bg-white">
+        <div class="container mt-5 py-4">
+            <div class="text-center mb-5">
+                <h2 class="display-4 mt-5 fw-bold text-dark mb-3">Choose Your Learning Adventure</h2>
+                <p class="lead text-muted mx-auto" style="max-width: 600px;">
+                    Pick a topic and start your fun English journey!
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Animals Card -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="learning-card bg-danger bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="https://readdy.ai/api/search-image?query=Cute%20cartoon%20animals%20collection%20including%20cat%20dog%20elephant%20lion%20rabbit%20in%20bright%20colorful%20style%20for%20children%20education%20simple%20background%20playful%20and%20friendly%20characters&width=200&height=200&seq=animals1&orientation=squarish"
+                                alt="Animals" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-danger mb-2">Animals</h3>
+                            <p class="text-danger mb-3">
+                                Learn about cute animals and their sounds!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="ai-star-filled"></i></div>
+                                <div class="mx-1 text-warning"><i class="ai-star-filled"></i></div>
+                                <div class="mx-1 text-muted"><i class="ai-star"></i></div>
+                            </div>
+                            <a href="./games.html" class="btn btn-danger">
+                                Start Learning
+                            </a href="./games.html">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Numbers Card -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="learning-card bg-primary bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="https://readdy.ai/api/search-image?query=Colorful%20numbers%20and%20counting%20elements%20from%201%20to%2010%20with%20cute%20cartoon%20style%20bright%20colors%20educational%20math%20for%20kids%20simple%20clean%20background&width=200&height=200&seq=numbers1&orientation=squarish"
+                                alt="Numbers" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-primary mb-2">Numbers</h3>
+                            <p class="text-primary mb-3">
+                                Count from 1 to 100 with fun games!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="ai-star-filled"></i></div>
+                                <div class="mx-1 text-muted"><i class="ai-star"></i></div>
+                                <div class="mx-1 text-muted"><i class="ai-star"></i></div>
+                            </div>
+                            <a href="./games.html" class="btn btn-primary">
+                                Start Learning
+                            </a href="./games.html">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colors Card -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="learning-card bg-success bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="https://readdy.ai/api/search-image?query=Rainbow%20colors%20palette%20with%20paint%20brushes%20crayons%20and%20colorful%20elements%20for%20kids%20learning%20bright%20cheerful%20art%20supplies%20educational%20colors%20simple%20background&width=200&height=200&seq=colors1&orientation=squarish"
+                                alt="Colors" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-success mb-2">Colors</h3>
+                            <p class="text-success mb-3">
+                                Discover the rainbow and paint with words!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="ai-star-filled"></i></div>
+                                <div class="mx-1 text-warning"><i class="ai-star-filled"></i></div>
+                                <div class="mx-1 text-warning"><i class="ai-star-filled"></i></div>
+                            </div>
+                            <a href="./games.html" class="btn btn-success">
+                                Start Learning
+                            </a href="./games.html">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alphabet Card -->
+                <div class="col-md-6 col-lg-3">
+                    <div style="background: #6e42c12b;" class="learning-card text-center p-4">
+                        <div class="card-body">
+                            <img src="https://readdy.ai/api/search-image?query=Alphabet%20letters%20A%20to%20Z%20in%20colorful%20cartoon%20style%20with%20cute%20characters%20and%20objects%20educational%20phonics%20for%20children%20bright%20playful%20design%20simple%20background&width=200&height=200&seq=alphabet1&orientation=squarish"
+                                alt="Alphabet" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-purple mb-2">Alphabet</h3>
+                            <p class="text-purple mb-3">
+                                Learn A to Z with songs and stories!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="ai-star-filled"></i></div>
+                                <div class="mx-1 text-warning"><i class="ai-star-filled"></i></div>
+                                <div class="mx-1 text-muted"><i class="ai-star"></i></div>
+                            </div>
+                            <a href="./games.html" class="btn btn-purple text-white">
+                                Start Learning
+                            </a href="./games.html">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rotating Cards Section -->
+     <section class="bg-white">
+            <div class="container py-5z">
+        <h1 class="text-center mb-5" style="font-family: 'Comic Sans MS', cursive; color: #6f42c1;">Fun Rotating Cards!</h1>
+        <div class="row">
+            <!-- Banana Card -->
+            <div class="col-md-4">
+                <div class="flip-card banana-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="./assets/images/pngwing.com.png" alt="Cartoon Banana">
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>BANANA</h3>
+                            <p>Yummy yellow fruit that monkeys love!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dog Card -->
+            <div class="col-md-4">
+                <div class="flip-card dog-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="./assets/images/pngwing.com (1).png" alt="Cartoon Dog">
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>DOGGY</h3>
+                            <p>Friendly pet that wags its tail!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Car Card -->
+            <div class="col-md-4">
+                <div class="flip-card car-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="./assets/images/pngwing.com (2).png" alt="Cartoon Car">
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>CAR</h3>
+                            <p>Vroom vroom! Goes really fast!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+     </section>
+
+     <section class="content-section">
+  <div class="section-content">
+    <h2>Explore More Content</h2>
+    <p>Discover additional games and learn more and more</p>
+    <a href="./games.html" class="btn btn-primary">LEAP !</a>
+  </div>
+</section>
+
+
+    <footer class="footer bg-primary pt-5 pb-4 text-white">
+        <div class="container">
+            <div class="row gy-4">
+                <!-- Logo and short intro -->
+                <div class="col-lg-4 col-md-6">
+                    <a class="d-inline-flex align-items-center mb-3 text-white text-decoration-none" href="index.html">
+                        <img src="./assets/images/Logo.png" alt="LEAP Logo" style="height: 50px;" class="me-2">
+                        <h5 class="m-0 fw-bold">LEAP</h5>
+                    </a>
+                    <p class="small">Learn a new word every day — the fun way! LEAP helps kids grow confident in English
+                        through games, challenges, and curiosity. 🚀</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a class="text-white text-decoration-none" href="#">Home</a></li>
+                        <li class="mb-2"><a class="text-white text-decoration-none" href="#">Today's Word</a></li>
+                        <li class="mb-2"><a class="text-white text-decoration-none" href="#">Challenges</a></li>
+                        <li><a class="text-white text-decoration-none" href="#">Leaderboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2">
+                            <i class="ai-mail me-2"></i>
+                            <a href="mailto:contact@leap.com"
+                                class="text-white text-decoration-none">contact@leap.com</a>
+                        </li>
+                        <li>
+                            <i class="ai-phone me-2"></i>
+                            <a href="tel:+123456789" class="text-white text-decoration-none">+1 234 567 89</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Follow Us</h6>
+                    <div class="d-flex gap-3">
+                        <a class="text-white fs-5" href="#" aria-label="Facebook"><i class="ai-facebook"></i></a>
+                        <a class="text-white fs-5" href="#" aria-label="Instagram"><i class="ai-instagram"></i></a>
+                        <a class="text-white fs-5" href="#" aria-label="YouTube"><i class="ai-github"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-top border-light mt-4 pt-3 text-center small">
+                © 2025 LEAP. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="./assets/js/home.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+
+</body>
+
+</html>

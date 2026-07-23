@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Adventures</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="./assets/css/home.css">
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <style>
+        :root {
+            --transition-base: all 0.3s ease-in-out;
+            --bs-purple: #6f42c1;
+        }
+
+        .bg-purple {
+            background-color: var(--bs-purple) !important;
+        }
+
+        .text-purple {
+            color: var(--bs-purple) !important;
+        }
+
+        .btn-purple {
+            background-color: var(--bs-purple) !important;
+            border-color: var(--bs-purple) !important;
+        }
+
+        .learning-card {
+            transition: var(--transition-base);
+            border: none;
+            height: 100%;
+            border-radius: 1rem !important;
+            overflow: hidden;
+        }
+
+        .learning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .learning-card .card-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .learning-card .btn {
+            border-radius: 50px !important;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            transition: var(--transition-base);
+        }
+
+        .learning-card .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .game-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .game-item {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .game-item:hover {
+            transform: translateX(5px);
+        }
+
+        .btn-purple {
+            background-color: #6f42c1;
+        }
+
+        .btn-orange {
+            background-color: #fd7e14;
+        }
+
+        .btn-pink {
+            background-color: #d63384;
+        }
+
+        .btn-pink:hover {
+            background-color: #b02a6f;
+        }
+
+        .btn-purple {
+            background-color: #6f42c1;
+        }
+
+        .btn-purple:hover {
+            background-color: #5a36a5;
+        }
+
+        .btn-orange {
+            background-color: #fd7e14;
+        }
+
+        .btn-orange:hover {
+            background-color: #e66d0a;
+        }
+
+        .text-purple {
+            color: #6f42c1;
+        }
+
+        .text-orange {
+            color: #fd7e14;
+        }
+
+        .text-pink {
+            color: #d63384;
+        }
+
+        .bg-purple-opacity {
+            background-color: rgba(111, 66, 193, 0.1);
+        }
+
+        .bg-orange-opacity {
+            background-color: rgba(253, 126, 20, 0.1);
+        }
+
+        .bg-pink-opacity {
+            background-color: rgba(214, 51, 132, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="./assets/images/Logo.png" alt="Logo" style="width: 50px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./games.html">Learning and play</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./about.html">About</a>
+                    </li>
+                </ul>
+
+                <div id="authArea" class="d-flex align-items-center"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5 py-md-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold text-dark mb-3">
+                    Listen & Learn
+                </h2>
+                <p class="lead text-muted">
+                    Improve your listening skills with fun audio lessons!
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
+                        <div class="card-body p-4">
+                            <div class="position-relative mb-4">
+                                <img src="https://readdy.ai/api/search-image?query=cute%20cartoon%20children%20listening%20to%20music%20with%20headphones%20colorful%20musical%20notes%20floating%20around%20educational%20illustration%20for%20kids&width=400&height=250&seq=listening1&orientation=landscape"
+                                    alt="Daily Conversations" class="img-fluid w-100 rounded-2"
+                                    style="height: 200px; object-fit: cover; object-position: top;">
+                                <button class="position-absolute bottom-0 end-0 btn btn-primary rounded-circle m-3"
+                                    style="width: 48px; height: 48px;">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <h3 class="h4 fw-bold text-dark mb-2">
+                                Daily Conversations
+                            </h3>
+                            <p class="text-muted mb-3">
+                                Listen to everyday English conversations between friends
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">5 minutes</small>
+                                <a href="#" class="text-primary text-decoration-none fw-medium">Start Listening</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
+                        <div class="card-body p-4">
+                            <div class="position-relative mb-4">
+                                <img src="https://readdy.ai/api/search-image?query=cute%20cartoon%20children%20singing%20songs%20together%20with%20musical%20instruments%20colorful%20happy%20classroom%20scene%20educational%20illustration&width=400&height=250&seq=listening2&orientation=landscape"
+                                    alt="Fun Songs" class="img-fluid w-100 rounded-2"
+                                    style="height: 200px; object-fit: cover; object-position: top;">
+                                <button class="position-absolute bottom-0 end-0 btn btn-primary rounded-circle m-3"
+                                    style="width: 48px; height: 48px;">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <h3 class="h4 fw-bold text-dark mb-2">
+                                Fun Songs
+                            </h3>
+                            <p class="text-muted mb-3">
+                                Learn English through catchy songs and rhymes
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">3 minutes</small>
+                                <a href="#" class="text-primary text-decoration-none fw-medium">Start Listening</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden">
+                        <div class="card-body p-4">
+                            <div class="position-relative mb-4">
+                                <img src="https://readdy.ai/api/search-image?query=cute%20cartoon%20children%20listening%20to%20storytelling%20with%20magical%20storybook%20open%20colorful%20fantasy%20elements%20floating%20around%20educational%20illustration&width=400&height=250&seq=listening3&orientation=landscape"
+                                    alt="Story Time" class="img-fluid w-100 rounded-2"
+                                    style="height: 200px; object-fit: cover; object-position: top;">
+                                <button class="position-absolute bottom-0 end-0 btn btn-primary rounded-circle m-3"
+                                    style="width: 48px; height: 48px;">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <h3 class="h4 fw-bold text-dark mb-2">
+                                Story Time
+                            </h3>
+                            <p class="text-muted mb-3">
+                                Listen to exciting stories narrated in simple English
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">7 minutes</small>
+                                <a href="#" class="text-primary text-decoration-none fw-medium">Start Listening</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="display-4 my-5 fw-bold text-dark mb-3">Choose Your Fun Learning Game</h2>
+                <p class="lead text-muted mx-auto w-75">
+                    Select a game and start your exciting English learning adventure!
+                </p>
+            </div>
+
+            <div class="game-list">
+                <!-- Word Builder -->
+                <div class="game-item bg-primary bg-opacity-10">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="h4 fw-bold text-primary mb-1">Word Builder</h3>
+                            <p class="text-primary mb-0">Combine letters to form words in this creative challenge!</p>
+                        </div>
+                        <div>
+                            <div class="d-flex mb-2">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-primary px-3 py-1 fw-bold">Play</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sing a Song -->
+                <div class="game-item bg-pink-opacity">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="h4 fw-bold text-pink mb-1">Sing a Song</h3>
+                            <p class="text-pink mb-0">Learn English through fun and catchy songs!</p>
+                        </div>
+                        <div>
+                            <div class="d-flex mb-2">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                            </div>
+                            <button class="btn btn-pink text-white px-3 py-1 fw-bold">Play</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drag & Drop -->
+                <div class="game-item bg-success bg-opacity-10">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="h4 fw-bold text-success mb-1">Drag & Drop</h3>
+                            <p class="text-success mb-0">Match words with pictures in this interactive game!</p>
+                        </div>
+                        <div>
+                            <div class="d-flex mb-2">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-success px-3 py-1 fw-bold">Play</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Game -->
+                <div class="game-item bg-warning bg-opacity-10">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="h4 fw-bold text-warning mb-1">Color Game</h3>
+                            <p class="text-warning mb-0">Identify colors and learn their names in English!</p>
+                        </div>
+                        <div>
+                            <div class="d-flex mb-2">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                            </div>
+                            <button class="btn btn-warning text-white px-3 py-1 fw-bold">Play</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Click and Listen -->
+                <div class="game-item bg-purple-opacity">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="h4 fw-bold text-purple mb-1">Click and Listen</h3>
+                            <p class="text-purple mb-0">Improve your listening skills with audio words!</p>
+                        </div>
+                        <div>
+                            <div class="d-flex mb-2">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-purple text-white px-3 py-1 fw-bold">Play</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Quiz -->
+                <div class="game-item bg-orange-opacity">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h3 class="h4 fw-bold text-orange mb-1">Quick Quiz</h3>
+                            <p class="text-orange mb-0">Test your knowledge with fast-paced questions!</p>
+                        </div>
+                        <div>
+                            <div class="d-flex mb-2">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                            </div>
+                            <button class="btn btn-orange text-white px-3 py-1 fw-bold">Play</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="display-4 mt-5 fw-bold text-dark mb-3">Choose Your Learning Adventure</h2>
+                <p class="lead text-muted mx-auto" style="max-width: 600px;">
+                    Pick a topic and start your fun English journey!
+                </p>
+            </div>
+
+            <!-- First Row -->
+            <div class="row g-4 mb-4">
+                <!-- Animals Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card bg-danger bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="https://readdy.ai/api/search-image?query=Cute%20cartoon%20animals%20collection%20including%20cat%20dog%20elephant%20lion%20rabbit%20in%20bright%20colorful%20style%20for%20children%20education%20simple%20background%20playful%20and%20friendly%20characters&width=200&height=200&seq=animals1&orientation=squarish"
+                                alt="Animals" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-danger mb-2">Animals</h3>
+                            <p class="text-danger mb-3">
+                                Learn about cute animals and their sounds!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-danger">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Numbers Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card bg-primary bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="https://readdy.ai/api/search-image?query=Colorful%20numbers%20and%20counting%20elements%20from%201%20to%2010%20with%20cute%20cartoon%20style%20bright%20colors%20educational%20math%20for%20kids%20simple%20clean%20background&width=200&height=200&seq=numbers1&orientation=squarish"
+                                alt="Numbers" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-primary mb-2">Numbers</h3>
+                            <p class="text-primary mb-3">
+                                Count from 1 to 100 with fun games!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-primary">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colors Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card bg-success bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="https://readdy.ai/api/search-image?query=Rainbow%20colors%20palette%20with%20paint%20brushes%20crayons%20and%20colorful%20elements%20for%20kids%20learning%20bright%20cheerful%20art%20supplies%20educational%20colors%20simple%20background&width=200&height=200&seq=colors1&orientation=squarish"
+                                alt="Colors" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-success mb-2">Colors</h3>
+                            <p class="text-success mb-3">
+                                Discover the rainbow and paint with words!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                            </div>
+                            <button class="btn btn-success">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row -->
+            <div class="row g-4 mb-4">
+                <!-- Alphabet Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div style="background: #6e42c12a;" class="learning-card text-center p-4">
+                        <div class="card-body">
+                            <img src="https://readdy.ai/api/search-image?query=Alphabet%20letters%20A%20to%20Z%20in%20colorful%20cartoon%20style%20with%20cute%20characters%20and%20objects%20educational%20phonics%20for%20children%20bright%20playful%20design%20simple%20background&width=200&height=200&seq=alphabet1&orientation=squarish"
+                                alt="Alphabet" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-purple mb-2">Alphabet</h3>
+                            <p class="text-purple mb-3">
+                                Learn A to Z with songs and stories!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-purple text-white">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shapes Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card bg-info bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="./assets/images/shapes.jpg" alt="Shapes" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-info mb-2">Shapes</h3>
+                            <p class="text-info mb-3">
+                                Explore circles, squares, and triangles!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                            </div>
+                            <button class="btn btn-info text-white">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card bg-warning bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="./assets/images/food.jpg" alt="Food" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-warning mb-2">Food</h3>
+                            <p class="text-warning mb-3">
+                                Discover yummy foods from around the world!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-warning text-white">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third Row -->
+            <div class="row g-4">
+                <!-- Family Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card bg-info bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="./assets/images/family.jpg" alt="Family" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-info mb-2">Family</h3>
+                            <p class="text-info mb-3">
+                                Meet the family members and their roles!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-info text-white">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card bg-primary bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="./assets/images/Weather.jpg" alt="Weather" class="card-img" loading="lazy">
+                            <h3 class="h4 fw-bold text-primary mb-2">Weather</h3>
+                            <p class="text-primary mb-3">
+                                Learn about sunny, rainy, and snowy days!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                            </div>
+                            <button class="btn btn-primary">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transportation Card -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="learning-card bg-success bg-opacity-10 text-center p-4">
+                        <div class="card-body">
+                            <img src="./assets/images/transportation.jpg" alt="Transportation" class="card-img"
+                                loading="lazy">
+                            <h3 class="h4 fw-bold text-success mb-2">Transportation</h3>
+                            <p class="text-success mb-3">
+                                All about cars, planes, and trains!
+                            </p>
+                            <div class="d-flex justify-content-center mb-3">
+                                <div class="mx-1 text-warning"><i class="bi bi-star-fill"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                                <div class="mx-1 text-muted"><i class="bi bi-star"></i></div>
+                            </div>
+                            <button class="btn btn-success">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer bg-primary pt-5 pb-4 text-white">
+        <div class="container">
+            <div class="row gy-4">
+                <!-- Logo and short intro -->
+                <div class="col-lg-4 col-md-6">
+                    <a class="d-inline-flex align-items-center mb-3 text-white text-decoration-none" href="index.html">
+                        <img src="./assets/images/Logo.png" alt="LEAP Logo" style="height: 50px;" class="me-2">
+                        <h5 class="m-0 fw-bold">LEAP</h5>
+                    </a>
+                    <p class="small">Learn a new word every day — the fun way! LEAP helps kids grow confident in English
+                        through games, challenges, and curiosity. 🚀</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a class="text-white text-decoration-none" href="#">Home</a></li>
+                        <li class="mb-2"><a class="text-white text-decoration-none" href="#">Today's Word</a></li>
+                        <li class="mb-2"><a class="text-white text-decoration-none" href="#">Challenges</a></li>
+                        <li><a class="text-white text-decoration-none" href="#">Leaderboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2">
+                            <i class="ai-mail me-2"></i>
+                            <a href="mailto:contact@leap.com"
+                                class="text-white text-decoration-none">contact@leap.com</a>
+                        </li>
+                        <li>
+                            <i class="ai-phone me-2"></i>
+                            <a href="tel:+123456789" class="text-white text-decoration-none">+1 234 567 89</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Follow Us</h6>
+                    <div class="d-flex gap-3">
+                        <a class="text-white fs-5" href="#" aria-label="Facebook"><i class="ai-facebook"></i></a>
+                        <a class="text-white fs-5" href="#" aria-label="Instagram"><i class="ai-instagram"></i></a>
+                        <a class="text-white fs-5" href="#" aria-label="YouTube"><i class="ai-github"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-top border-light mt-4 pt-3 text-center small">
+                © 2025 LEAP. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="./assets/js/home.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

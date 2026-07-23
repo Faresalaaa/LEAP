@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Quiz System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Base Styles */
+
+        body {
+            background-color: #116CFF;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            overflow-x: hidden;
+        }
+
+        .background-blur {
+            display: none;
+            /* شيلنا الخلفية المتحركة */
+        }
+
+        /* Main card now solid white */
+        .glass-card {
+            background: white;
+            border-radius: 20px;
+            border: 2px solid #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+
+        .glass-header {
+            background: #f1f1f1;
+            padding: 20px;
+            text-align: center;
+            color: #222;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .glass-body {
+            padding: 30px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .glass-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00C6FF, #0072FF);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        /* Badges */
+        .glass-badge {
+            background: #eee;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: #333;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .glass-badge.danger {
+            background: #ffd6d6;
+            color: #d80000;
+        }
+
+        /* Answers Grid */
+        .options-grid {
+            display: grid;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .options-grid button {
+            border: none;
+            border-radius: 15px;
+            padding: 18px;
+            color: #333;
+            font-size: 1rem;
+            text-align: left;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .options-grid button:nth-child(1) {
+            background-color: #FDECA6;
+        }
+
+        .options-grid button:nth-child(2) {
+            background-color: #C6DFFE;
+        }
+
+        .options-grid button:nth-child(3) {
+            background-color: #DBE3FF;
+        }
+
+        .options-grid button:nth-child(4) {
+            background-color: #C5F8D7;
+        }
+
+        .options-grid button:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        .options-grid button.active {
+            border: 2px solid #116CFF;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Glass Buttons -> Now Solid */
+        .glass-btn {
+            background: #116CFF;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 25px;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-btn:hover {
+            background: #0b4ec4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-btn.success {
+            background: #28a745;
+        }
+
+        .glass-btn.success:hover {
+            background: #218838;
+        }
+
+        .glass-btn.big {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Result Section */
+        .result-icon {
+            font-size: 5rem;
+            color: #116CFF;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .score-display span:first-child {
+            color: #116CFF;
+        }
+
+        .glass-feedback {
+            background: #f1f1f1;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .wrong-answers-glass {
+            background: #fdfdfd;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .wrong-answer {
+            padding: 15px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .wrong-answer:last-child {
+            border-bottom: none;
+        }
+
+        .text-danger {
+            color: #d80000;
+        }
+
+        .text-success {
+            color: #10B981;
+        }
+
+        /* Start Screen */
+        .start-icon {
+            font-size: 4rem;
+            color: #116CFF;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 768px) {
+            .glass-body {
+                padding: 20px;
+            }
+
+            .options-grid button {
+                padding: 15px;
+            }
+
+            .score-display {
+                font-size: 2.5rem;
+            }
+        }
+
+        .glass-badge.danger {
+            background: #ffd6d6;
+            color: #d80000;
+            opacity: 1;
+            /* This ensures full opacity */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-blur"></div>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="glass-card">
+                    <div class="glass-header">
+                        <h1 class="text-center"><i class="fas fa-question-circle me-2"></i>Knowledge Quiz</h1>
+                        <div class="progress-container">
+                            <div id="progress-bar" class="glass-progress"></div>
+                        </div>
+                    </div>
+                    <div class="glass-body">
+                        <div id="quiz-container" class="d-none">
+                            <div class="quiz-meta">
+                                <span id="question-number" class="glass-badge"><i
+                                        class="fas fa-list-ol me-1"></i>Question 1/5</span>
+                                <span id="timer" class="glass-badge danger"><i class="fas fa-clock me-1"></i>20s</span>
+                            </div>
+                            <h2 id="question" class="text-center"></h2>
+                            <div id="options" class="options-grid"></div>
+                            <div class="quiz-navigation">
+
+                                <button id="next-btn" class="glass-btn" disabled>Next<i
+                                        class="fas fa-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                        <div id="result" class="text-center d-none">
+                            <div class="result-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h2>Your Score</h2>
+                            <div class="score-display">
+                                <span id="score">0</span>/<span id="total">0</span>
+                            </div>
+                            <div id="feedback" class="glass-feedback"></div>
+                            <div id="wrong-answers" class="wrong-answers-glass"></div>
+                            <button id="restart-btn" class="glass-btn success"><i
+                                    class="fas fa-sync-alt me-1"></i>Restart Quiz</button>
+                            <button id="home-btn" class="glass-btn success"><i
+                                    class="fas fa-house me-1"></i>Home Page</button>
+                        </div>
+                        <div id="start-screen" class="text-center">
+                            <div class="start-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h2>Welcome to the Quiz!</h2>
+                            <p>Test your knowledge with these questions</p>
+                            <button id="start-btn" class="glass-btn primary big"><i class="fas fa-play me-1"></i>Start
+                                Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const questions = [
+            {
+                question: "What is the plural of 'cat'?",
+                options: ["cats", "cat", "cates", "cut"],
+                answer: "cats"
+            },
+            {
+                question: "Which word is a color?",
+                options: ["apple", "blue", "run", "happy"],
+                answer: "blue"
+            },
+            {
+                question: "Choose the correct verb: 'She ___ to school.'",
+                options: ["go", "goes", "going", "gone"],
+                answer: "goes"
+            },
+            {
+                question: "What is the opposite of 'big'?",
+                options: ["small", "tall", "fast", "hot"],
+                answer: "small"
+            },
+            {
+                question: "Which word is a noun?",
+                options: ["jump", "dog", "quick", "blue"],
+                answer: "dog"
+            }
+        ];
+
+        // Quiz variables
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timer;
+        let timeLeft = 20; // Changed to 20s as requested
+        let userAnswers = new Array(questions.length).fill(null);
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result');
+        const startScreen = document.getElementById('start-screen');
+        const questionElement = document.getElementById('question');
+        const optionsContainer = document.getElementById('options');
+        const nextButton = document.getElementById('next-btn');
+        const startButton = document.getElementById('start-btn');
+        const restartButton = document.getElementById('restart-btn');
+        const homeButton = document.getElementById('home-btn');
+        const scoreElement = document.getElementById('score');
+        const totalElement = document.getElementById('total');
+        const feedbackElement = document.getElementById('feedback');
+        const timerElement = document.getElementById('timer');
+        const progressBar = document.getElementById('progress-bar');
+        const questionNumberElement = document.getElementById('question-number');
+        const wrongAnswersContainer = document.getElementById('wrong-answers');
+
+        // Event listeners
+        startButton.addEventListener('click', startQuiz);
+        nextButton.addEventListener('click', nextQuestion);
+        restartButton.addEventListener('click', restartQuiz);
+        homeButton.addEventListener('click', (ev) => document.location.href = "./index.html")
+
+        function startQuiz() {
+            startScreen.classList.add('d-none');
+            quizContainer.classList.remove('d-none');
+            timeLeft = 20; // Reset timer to 20s
+            nextButton.disabled = true;
+            startTimer();
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionElement.textContent = currentQuestion.question;
+            optionsContainer.innerHTML = '';
+            nextButton.disabled = true;
+            // Update UI
+            questionNumberElement.textContent = `Question ${currentQuestionIndex + 1}/${questions.length}`;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+
+            // Create options
+            currentQuestion.options.forEach((option) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('glass-option');
+                if (userAnswers[currentQuestionIndex] === option) {
+                    button.classList.add('active');
+                }
+                button.addEventListener('click', () => selectAnswer(option));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedOption) {
+            userAnswers[currentQuestionIndex] = selectedOption;
+            const buttons = optionsContainer.querySelectorAll('.glass-option');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === selectedOption) btn.classList.add('active');
+            });
+            nextButton.disabled = false;
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            updateTimerDisplay();
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            timerElement.textContent = `${timeLeft}s`;
+            timerElement.style.color = timeLeft <= 5 ? '#d80000' : 'white';
+            timerElement.style.opacity = '1'; // Force full opacity
+        }
+        function handleTimeout() {
+            userAnswers[currentQuestionIndex] = null; // Mark as unanswered
+            nextQuestion(); // Auto-proceed
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                timeLeft = 20;
+                startTimer();
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timer);
+            quizContainer.classList.add('d-none');
+            resultContainer.classList.remove('d-none');
+
+            // Calculate score
+            score = 0;
+            questions.forEach((q, i) => {
+                if (userAnswers[i] === q.answer) score++;
+            });
+
+            // Display results
+            scoreElement.textContent = score;
+            totalElement.textContent = questions.length;
+            feedbackElement.textContent = getFeedback(score / questions.length);
+            showWrongAnswers();
+        }
+
+        function getFeedback(percentage) {
+            if (percentage >= 0.8) return "🎉 Excellent! You're a genius!";
+            if (percentage >= 0.5) return "👍 Good job! Keep learning!";
+            return "📚 Keep practicing! You'll get better!";
+        }
+
+        function showWrongAnswers() {
+            wrongAnswersContainer.innerHTML = questions.map((q, i) => {
+                if (userAnswers[i] !== q.answer) {
+                    return `
+                <div class="wrong-answer">
+                    <p><strong>Q:</strong> ${q.question}</p>
+                    <p class="text-danger"><strong>Your answer:</strong> ${userAnswers[i] || "Unanswered"}</p>
+                    <p class="text-success"><strong>Correct:</strong> ${q.answer}</p>
+                </div>
+            `;
+                }
+                return '';
+            }).join('');
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers.fill(null);
+            resultContainer.classList.add('d-none');
+            startScreen.classList.remove('d-none');
+        }
+    </script>
+</body>
+
+</html>

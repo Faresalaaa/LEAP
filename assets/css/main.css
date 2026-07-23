@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap');
+
+@font-face {
+    font-family: "fredoka";
+    src: url("../fonts/Fredoka-VariableFont_wdth\,wght.ttf");
+}
+
+:root {
+    --main-bg: #116CFF;
+    --sec-yellow: #FDEDA9;
+    --main-txt: #fff;
+    --sec-txt: #00235C;
+}
+
+body {
+    font-family: 'fredoka';
+}
+
+a {
+    text-decoration: none;
+}
+
+.navbar {
+    background-color: var(--main-bg);
+}
+
+.nav-item .nav-link {
+    color: var(--main-txt);
+}
+
+.nav-item .nav-link:hover {
+    color: var(--sec-yellow);
+}
+
+.nav-btn .btn {
+    color: var(--sec-txt);
+    padding: 5px 15px;
+    border-radius: 5px;
+}
+
+.nav-btn .btn:hover {
+    background-color: var(--sec-yellow);
+    color: var(--sec-txt);
+}
+
+.navbar .navbar-toggler {
+    color: var(--main-txt);
+    font-size: 30px;
+    border: 0;
+}
+
+@media(max-width: 992px) {
+    .navbar {
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.1));
+    }
+}
+
+
+
+.green-bg{
+    background: #B7F6D8;
+}
+.yellow-bg{
+    background: #FDEDA9;
+}
+.purple-bg{
+    background: #666DF2;
+}
+.pink-bg{
+    background: #FBD6EB;
+}
+/* .baby-blue-bg{
+    background: ;
+} */
